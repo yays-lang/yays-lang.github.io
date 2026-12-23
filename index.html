@@ -103,14 +103,14 @@ notes: |
   <h2>Every YAYS document is valid YAML 1.2</h2>
   <p>YAYS adds no syntax, so YAML 1.2 tools can read what you write. It leaves out the parts of YAML that JSON has no place for.</p>
   <ul>
-    <li><strong>JSON’s data model.</strong> Mappings, sequences, strings, numbers, booleans, and null.</li>
+    <li><strong>JSON's data model.</strong> Mappings, sequences, strings, numbers, booleans, and null.</li>
     <li><strong>Nothing hidden.</strong> Anchors, aliases, tags, directives, and multiple documents are errors, reported with their position. So are duplicate keys.</li>
     <li><strong>Types survive a round trip.</strong> A string that would load as something else is quoted when it is written.</li>
   </ul>
 </section>
 <section>
   <h2>No surprises from YAML 1.1</h2>
-  <p>Many tools still read plain values by YAML 1.1’s rules. YAYS uses the YAML 1.2 core schema, and a loader logs each value that a YAML 1.1 tool would read differently.</p>
+  <p>Many tools still read plain values by YAML 1.1's rules. YAYS uses the YAML 1.2 core schema, and a loader logs each value that a YAML 1.1 tool would read differently.</p>
   <div class="scroll">
   <table id="types">
     <thead><tr><th scope="col">You write</th><th scope="col">YAYS loads</th><th scope="col">PyYAML loads</th></tr></thead>
@@ -133,7 +133,7 @@ notes: |
       <pre tabindex="0"><code>pip install yays</code></pre>
     </figure>
     <figure>
-      <figcaption>Change the import, and keep PyYAML’s functions</figcaption>
+      <figcaption>Change the import, and keep PyYAML's functions</figcaption>
       <pre id="python" tabindex="0"><code>&gt;&gt;&gt; import yays as yaml
 &gt;&gt;&gt; yaml.safe_load("port: 8080  # http")
 {'port': 8080}</code></pre>
@@ -146,7 +146,7 @@ notes: |
   <ul>
     <li><a href="https://github.com/yays-lang/yays-spec/blob/main/SPEC.md">Specification</a>: the rules, version 0.1.0. It is a draft, and may change before 1.0.</li>
     <li><a href="https://github.com/yays-lang/yays-spec/blob/main/DESIGN.md">Design</a>: the reasons behind them.</li>
-    <li><a href="https://github.com/yays-lang/yays-spec/blob/main/IMPLEMENTING.md">Implementer’s guide</a>: for writing YAYS in another language.</li>
+    <li><a href="https://github.com/yays-lang/yays-spec/blob/main/IMPLEMENTING.md">Implementer's guide</a>: for writing YAYS in another language.</li>
     <li><a href="https://github.com/yays-lang/py-yays/blob/main/USAGE.md">py-yays guide</a> and <a href="https://github.com/yays-lang/py-yays/blob/main/API.md">API reference</a>: loading, dumping, and keeping comments. It is a beta.</li>
     <li><a href="https://pypi.org/project/yays/">yays on PyPI</a>: releases.</li>
   </ul>
