@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAYS: A YAML Subset</title>
+<meta name="description" content="YAYS is the strict subset of YAML 1.2 that lines up with JSON, plus end-of-line comments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc83d'/%3E%3Cpath d='M8 7l8 10 8-10M16 17v9' fill='none' stroke='%23211a08' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #17140d);
+  --ink: light-dark(#211a08, #f5eedd);
+  --soft: light-dark(#665c43, #b9ae94);
+  --line: light-dark(#e4dcc6, #3a3324);
+  --field: light-dark(#ffc83d, #3b2c05);
+  --field-ink: light-dark(#211a08, #ffe3a0);
+  --link: light-dark(#9a2c10, #ff9d7a);
+  --code: #211a08;
+  --code-ink: #f8f0dc;
+  --typed: #ffc83d;
+  --comment: #b3a684;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+header, section, footer { padding: clamp(32px, 5vw, 72px) max(5vw, 20px); }
+header > *, section > *, footer > * { max-width: 1120px; margin-inline: auto; }
+header { background: var(--field); color: var(--field-ink); }
+h1 { margin-block: 0; font-size: clamp(56px, 11vw, 120px); line-height: .95; letter-spacing: -.04em; }
+h2 { margin-block: 0 16px; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.015em; }
+p { margin-block: 0 16px; }
+section > p, header > p { padding-right: max(0px, 100% - 42em); }
+.lead { margin-block: 20px 28px; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.4; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+code { font-size: .92em; }
+pre { margin: 0; scrollbar-color: var(--comment) var(--code); padding: 20px; overflow-x: auto; background: var(--code); color: var(--code-ink); border-radius: 6px; font-size: 14.5px; line-height: 1.6; }
+pre code { font-size: inherit; }
+pre b { color: var(--typed); font-weight: 600; }
+pre i { color: var(--comment); font-style: normal; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; }
+figure { margin: 0; display: flex; flex-direction: column; }
+figure pre { flex: 1; }
+figcaption { margin-bottom: 8px; font-weight: 600; }
+section + section { border-top: 1px solid var(--line); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { color: var(--soft); font-weight: 600; }
+tbody th { font-weight: 400; }
+ul { margin-block: 0; padding-left: 1.2em; }
+li + li { margin-top: 10px; }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+footer p:last-child { margin-bottom: 0; }
+@media (max-width: 480px) { pre { padding: 16px; font-size: 13px; } table { font-size: 15px; } th, td { padding-right: 10px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>YAYS</h1>
+  <p class="lead">A YAML subset: the part of YAML 1.2 that lines up with JSON, plus end-of-line comments. Say it to rhyme with <em>days</em>.</p>
+  <div class="pair">
+    <figure>
+      <figcaption>A YAYS document</figcaption>
+      <pre id="document" tabindex="0"><code><i># Comments carry no data.</i>
+name: example
+port: <b>8080</b>        <i># an integer</i>
+version: "1.10"   <i># quoted, so a string</i>
+enabled: <b>true</b>     <i># a boolean</i>
+country: no       <i># a string</i>
+tags: [web, api]
+servers:
+  - host: alpha.example.com
+    roles: []
+notes: |
+  Multi-line text uses
+  a block scalar.
+</code></pre>
+    </figure>
+    <figure>
+      <figcaption>The data it holds, as JSON</figcaption>
+      <pre id="data" tabindex="0"><code>{
+  "name": "example",
+  "port": <b>8080</b>,
+  "version": "1.10",
+  "enabled": <b>true</b>,
+  "country": "no",
+  "tags": ["web", "api"],
+  "servers": [
+    {"host": "alpha.example.com",
+     "roles": []}
+  ],
+  "notes": "Multi-line text uses\na block scalar.\n"
+}
+</code></pre>
+    </figure>
+  </div>
+</header>
+<main>
+<section>
+  <h2>Every YAYS document is valid YAML 1.2</h2>
+  <p>YAYS adds no syntax, so YAML 1.2 tools can read what you write. It leaves out the parts of YAML that JSON has no place for.</p>
+  <ul>
+    <li><strong>JSON’s data model.</strong> Mappings, sequences, strings, numbers, booleans, and null.</li>
+    <li><strong>Nothing hidden.</strong> Anchors, aliases, tags, directives, and multiple documents are errors, reported with their position. So are duplicate keys.</li>
+    <li><strong>Types survive a round trip.</strong> A string that would load as something else is quoted when it is written.</li>
+  </ul>
+</section>
+<section>
+  <h2>No surprises from YAML 1.1</h2>
+  <p>Many tools still read plain values by YAML 1.1’s rules. YAYS uses the YAML 1.2 core schema, and a loader logs each value that a YAML 1.1 tool would read differently.</p>
+  <div class="scroll">
+  <table id="types">
+    <thead><tr><th scope="col">You write</th><th scope="col">YAYS loads</th><th scope="col">PyYAML loads</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>no</code></th><td>the string <code>"no"</code></td><td><code>False</code></td></tr>
+      <tr><th scope="row"><code>2026-12-22</code></th><td>the string <code>"2026-12-22"</code></td><td>a date</td></tr>
+      <tr><th scope="row"><code>12:30:45</code></th><td>the string <code>"12:30:45"</code></td><td>the integer <code>45045</code></td></tr>
+      <tr><th scope="row"><code>0777</code></th><td>the integer <code>777</code></td><td>the integer <code>511</code></td></tr>
+      <tr><th scope="row"><code>1_000</code></th><td>the string <code>"1_000"</code></td><td>the integer <code>1000</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section>
+  <h2>Use it from Python</h2>
+  <p><a href="https://github.com/yays-lang/py-yays">py-yays</a> is a drop-in replacement for PyYAML and ruamel.yaml, for Python 3.12 or later. It has no other dependencies.</p>
+  <div class="pair">
+    <figure>
+      <figcaption>Install it</figcaption>
+      <pre tabindex="0"><code>pip install yays</code></pre>
+    </figure>
+    <figure>
+      <figcaption>Change the import, and keep PyYAML’s functions</figcaption>
+      <pre id="python" tabindex="0"><code>&gt;&gt;&gt; import yays as yaml
+&gt;&gt;&gt; yaml.safe_load("port: 8080  # http")
+{'port': 8080}</code></pre>
+    </figure>
+  </div>
+  <p style="margin-top:24px">Documents outside the subset are rejected, so read <a href="https://github.com/yays-lang/py-yays/blob/main/USAGE.md#migrating-from-pyyaml">migrating from PyYAML</a> before you switch.</p>
+</section>
+<section>
+  <h2>Read more</h2>
+  <ul>
+    <li><a href="https://github.com/yays-lang/yays-spec/blob/main/SPEC.md">Specification</a>: the rules, version 0.1.0. It is a draft, and may change before 1.0.</li>
+    <li><a href="https://github.com/yays-lang/yays-spec/blob/main/DESIGN.md">Design</a>: the reasons behind them.</li>
+    <li><a href="https://github.com/yays-lang/yays-spec/blob/main/IMPLEMENTING.md">Implementer’s guide</a>: for writing YAYS in another language.</li>
+    <li><a href="https://github.com/yays-lang/py-yays/blob/main/USAGE.md">py-yays guide</a> and <a href="https://github.com/yays-lang/py-yays/blob/main/API.md">API reference</a>: loading, dumping, and keeping comments. It is a beta.</li>
+    <li><a href="https://pypi.org/project/yays/">yays on PyPI</a>: releases.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>Copyright 2026 K. Joni Harker. The specification is licensed under Apache-2.0, and py-yays under LGPL-3.0-or-later.</p>
+  <p><a href="https://github.com/yays-lang">yays-lang on GitHub</a></p>
+</footer>
+</body>
+</html>
